@@ -2,7 +2,7 @@
 
 A comprehensive Python framework for real estate price prediction and market analysis using a hybrid GRU-CNN architecture with TensorFlow/Keras. Features both a command-line interface and a modern web application with Indian real estate dataset support.
 
-## 🌟 Overview
+##  Overview
 
 This framework provides a complete solution for real estate price prediction and market analysis, combining the power of Convolutional Neural Networks (CNN) for feature extraction and Gated Recurrent Units (GRU) for temporal modeling. The framework includes:
 
@@ -12,7 +12,7 @@ This framework provides a complete solution for real estate price prediction and
 - **Comprehensive transaction analysis** and market insights
 - **Advanced model evaluation** with multiple metrics
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - Python 3.8 or higher
@@ -31,7 +31,7 @@ This framework provides a complete solution for real estate price prediction and
    pip install -r requirements.txt
    ```
 
-## 🎯 How to Run
+##  How to Run
 
 ### Option 1: Web Application (Recommended)
 
@@ -73,24 +73,24 @@ python test_web_app.py
 python indian_real_estate_dataset.py
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 real-estate-prediction-framework/
-├── 📄 Core Files
+├──  Core Files
 │   ├── app.py                          # Flask web application
 │   ├── main.py                         # Main CLI execution script
 │   ├── config.py                       # Configuration settings
 │   └── requirements.txt                # Python dependencies
 │
-├── 🧠 AI/ML Components
+├──  AI/ML Components
 │   ├── data_preprocessing.py           # Data preprocessing module
 │   ├── gru_cnn_model.py               # GRU-CNN model implementation
 │   ├── transaction_analysis.py         # Market analysis module
 │   ├── model_evaluation.py            # Model evaluation metrics
 │   └── indian_real_estate_dataset.py   # Indian dataset generator
 │
-├── 🌐 Web Application
+├──  Web Application
 │   ├── run_web_app.py                  # Web app startup script
 │   ├── test_web_app.py                 # Web app testing
 │   ├── index.html                      # Main web interface
@@ -98,11 +98,11 @@ real-estate-prediction-framework/
 │       ├── css/style.css               # Modern responsive styling
 │       └── js/app.js                   # Interactive JavaScript
 │
-├── 📊 Data & Examples
+├──  Data & Examples
 │   ├── indian_real_estate_data.csv     # Sample Indian real estate data
 │   └── example_usage.py                # Usage examples
 │
-└── 📚 Documentation
+└──  Documentation
     ├── README.md                       # This file
     ├── WEB_README.md                   # Web application guide
     ├── INDIAN_REAL_ESTATE_README.md    # Indian dataset guide
@@ -110,7 +110,7 @@ real-estate-prediction-framework/
     └── INDIAN_APPLICATION_SUMMARY.md   # Indian app summary
 ```
 
-## 🌟 Features
+##  Features
 
 ### Core Components
 - **GRU-CNN Hybrid Model**: Combines CNN layers for spatial feature extraction with GRU layers for temporal modeling
@@ -133,7 +133,7 @@ real-estate-prediction-framework/
 - **Indian Property Types**: Apartment, Villa, Independent House, Penthouse, Studio, Duplex
 - **Realistic Market Data**: Based on actual Indian real estate market conditions
 
-## 🔧 Framework Components
+##  Framework Components
 
 ### 1. Data Preprocessing (`data_preprocessing.py`)
 
@@ -201,7 +201,7 @@ evaluator.print_metrics()
 evaluator.plot_evaluation_metrics()
 ```
 
-## 🌐 Web Application Usage
+##  Web Application Usage
 
 ### Starting the Web App
 
@@ -243,7 +243,7 @@ evaluator.plot_evaluation_metrics()
    - Market trends visualization
    - Historical data analysis
 
-## 🔌 API Endpoints
+##  API Endpoints
 
 The web application provides REST API endpoints:
 
@@ -279,7 +279,7 @@ Get market analysis for a specific area.
 ### GET `/api/health`
 Health check endpoint.
 
-## 📊 Usage Examples
+##  Usage Examples
 
 ### Basic CLI Usage
 
@@ -334,7 +334,7 @@ analyzer = RealEstateTransactionAnalyzer(indian_data)
 mumbai_stats = analyzer.location_analysis('Mumbai')
 ```
 
-## 🏗️ Model Architecture
+##  Model Architecture
 
 The GRU-CNN hybrid model combines:
 
@@ -353,7 +353,7 @@ The GRU-CNN hybrid model combines:
    - Dropout for regularization
    - Linear output layer for price prediction
 
-## 📈 Evaluation Metrics
+##  Evaluation Metrics
 
 The framework provides comprehensive evaluation metrics:
 
@@ -364,7 +364,7 @@ The framework provides comprehensive evaluation metrics:
 - **Prediction Accuracy**: Percentage of predictions within 5%, 10%, 20% thresholds
 - **Residual Analysis**: Statistical analysis of prediction errors
 
-## 🎨 Visualization Features
+##  Visualization Features
 
 ### Transaction Analysis Plots
 - Price distribution histograms and box plots
@@ -383,7 +383,7 @@ The framework provides comprehensive evaluation metrics:
 - Real-time data exploration
 - Customizable chart layouts
 
-## 📦 Dependencies
+##  Dependencies
 
 ### Core Dependencies
 - **TensorFlow/Keras**: Deep learning framework
@@ -402,7 +402,7 @@ The framework provides comprehensive evaluation metrics:
 - **XGBoost**: Gradient boosting (optional)
 - **LightGBM**: Light gradient boosting (optional)
 
-## 🚀 Performance Tips
+##  Performance Tips
 
 1. **Data Quality**: Ensure clean, consistent data for best results
 2. **Feature Engineering**: Add domain-specific features for better predictions
@@ -410,7 +410,7 @@ The framework provides comprehensive evaluation metrics:
 4. **Regularization**: Use dropout and batch normalization to prevent overfitting
 5. **Early Stopping**: Monitor validation loss to prevent overfitting
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -436,7 +436,7 @@ The framework provides comprehensive evaluation metrics:
    pip install flask flask-cors
    ```
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please feel free to submit pull requests or open issues for:
 - Bug fixes
@@ -444,11 +444,11 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 - Documentation improvements
 - Performance optimizations
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - TensorFlow/Keras for the deep learning framework
 - Scikit-learn for preprocessing and evaluation utilities
@@ -456,7 +456,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - Pandas and NumPy for data manipulation
 - Flask for the web framework
 
-## 📞 Support
+##  Support
 
 For questions, issues, or feature requests, please:
 1. Check the existing issues
@@ -465,4 +465,4 @@ For questions, issues, or feature requests, please:
 
 ---
 
-**Happy Real Estate Analysis! 🏠📊** 
+**Happy Real Estate Analysis! ** 
