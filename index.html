@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Real Estate Price Predictor - GRU-CNN Model</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <h1>Indian Real Estate Price Predictor</h1>
+                </div>
+                <p class="subtitle">Powered by GRU-CNN Deep Learning Model • Prices in INR (₹)</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Form Section -->
+            <section class="input-section">
+                <div class="form-container">
+                    <h2><i class="fas fa-calculator"></i> Property Details</h2>
+                    <form id="predictionForm" class="prediction-form">
+                        <div class="form-grid">
+                            <!-- City -->
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <select id="city" name="city" required>
+                                    <option value="">Select City</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                    <option value="Jaipur">Jaipur</option>
+                                    <option value="Lucknow">Lucknow</option>
+                                </select>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="form-group">
+                                <label for="location">Location/Area</label>
+                                <input type="text" id="location" name="location" placeholder="e.g., Bandra West, Koramangala" required>
+                            </div>
+
+                            <!-- Property Type -->
+                            <div class="form-group">
+                                <label for="propertyType">Property Type</label>
+                                <select id="propertyType" name="propertyType" required>
+                                    <option value="">Select Property Type</option>
+                                    <option value="Apartment">Apartment</option>
+                                    <option value="Villa">Villa</option>
+                                    <option value="Independent House">Independent House</option>
+                                    <option value="Penthouse">Penthouse</option>
+                                    <option value="Studio">Studio</option>
+                                    <option value="Duplex">Duplex</option>
+                                </select>
+                            </div>
+
+                            <!-- Size -->
+                            <div class="form-group">
+                                <label for="size">Size (sq ft)</label>
+                                <input type="number" id="size" name="size" min="300" max="10000" step="50" placeholder="e.g., 1200" required>
+                            </div>
+
+                            <!-- Bedrooms -->
+                            <div class="form-group">
+                                <label for="bedrooms">Bedrooms</label>
+                                <input type="number" id="bedrooms" name="bedrooms" min="0" max="6" placeholder="0 for Studio" required>
+                            </div>
+
+                            <!-- Bathrooms -->
+                            <div class="form-group">
+                                <label for="bathrooms">Bathrooms</label>
+                                <input type="number" id="bathrooms" name="bathrooms" min="1" max="8" step="0.5" required>
+                            </div>
+
+                            <!-- Age -->
+                            <div class="form-group">
+                                <label for="age">Age (years)</label>
+                                <input type="number" id="age" name="age" min="0" max="50" placeholder="0 for new property" required>
+                            </div>
+
+                            <!-- Condition -->
+                            <div class="form-group">
+                                <label for="condition">Condition</label>
+                                <select id="condition" name="condition" required>
+                                    <option value="">Select Condition</option>
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Average">Average</option>
+                                    <option value="Fair">Fair</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Predict Price
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetBtn">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <h2><i class="fas fa-chart-line"></i> Prediction Results</h2>
+                    
+                    <div class="prediction-card">
+                        <div class="prediction-header">
+                            <h3>Estimated Property Value</h3>
+                            <div class="prediction-value" id="predictionValue">₹0</div>
+                        </div>
+                        
+                        <div class="confidence-indicator">
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <span class="confidence-text" id="confidenceText">Confidence: 0%</span>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <h4><i class="fas fa-info-circle"></i> Property Summary</h4>
+                            <div id="propertySummary" class="detail-content"></div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h4><i class="fas fa-chart-bar"></i> Market Analysis</h4>
+                            <div id="marketAnalysis" class="detail-content"></div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-outline" id="saveBtn">
+                            <i class="fas fa-save"></i> Save Prediction
+                        </button>
+                        <button class="btn btn-outline" id="shareBtn">
+                            <i class="fas fa-share"></i> Share Results
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-container">
+                    <div class="loading-spinner"></div>
+                    <h3>Analyzing Property Data...</h3>
+                    <p>Our GRU-CNN model is processing your inputs</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Indian Real Estate Price Predictor. Powered by GRU-CNN Deep Learning.</p>
+                <div class="footer-links">
+                    <a href="#" id="aboutLink">About</a>
+                    <a href="#" id="helpLink">Help</a>
+                    <a href="#" id="contactLink">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal for About/Help -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="static/js/app.js"></script>
+</body>
+</html> 
